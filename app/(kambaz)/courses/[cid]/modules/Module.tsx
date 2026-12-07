@@ -6,8 +6,8 @@ import * as client from "../../client";
 export default function Module({ module }: { module: CourseModule }) {
   const updateModule = useModulesStore((state) => state.updateModule);
   const onUpdateModule = async () => {
-    const saved = await client.updateModule({ ...module, editing: false });
-    updateModule(saved);
+    await client.updateModule({ ...module, editing: false });
+    updateModule({ ...module, editing: false });
   };
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0">

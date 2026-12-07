@@ -14,6 +14,9 @@ export default function AccountNavigation() {
   if (currentUser) {
     links = [["Profile", "/account/profile"]];
   }
+  if (currentUser && currentUser.role === "ADMIN") {
+    links.push(["Users", "/account/users"]);
+  }
 
   return (
     <div id="wd-account-navigation" className="wd list-group rounded-none">

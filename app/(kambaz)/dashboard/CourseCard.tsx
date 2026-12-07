@@ -1,24 +1,44 @@
 import Link from "next/link";
 import Image from "next/image";
-import { type Course } from "../store/coursesStore";
+import * as coursesClient from "../courses/client";
 import { useAccountContext } from "../account/AccountContext";
+import type { Course } from "../store/coursesStore";
 
 export default function CourseCard({
   course,
-  enrolled,
+  enrolledIds,
+  onChange,
   onEdit,
   onDelete,
-  onEnroll,
-  onUnenroll,
 }: {
   course: Course;
-  enrolled: boolean;
+  enrolledIds: string[];
+  onChange: () => Promise<void>;
   onEdit: () => void;
   onDelete: () => void;
-  onEnroll: () => void;
-  onUnenroll: () => void;
 }) {
   const { currentUser } = useAccountContext();
+  const enrolled = currentUser
+    ? enrolledIds.includes(course._id)
+    : null;
+
+  const onEnroll = async () => {
+    if (!currentUser || enrolled) return;
+    await coursesClient.enrollIntoCourse(
+      currentUser._id,
+      course._id,
+    );
+    await onChange();
+  };
+
+  const onUnenroll = async () => {
+    if (!currentUser || !enrolled) return;
+    await coursesClient.unenrollFromCourse(
+      currentUser._id,
+      course._id,
+    );
+    await onChange();
+  };
 
   return (
     <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded border border-neutral-300 bg-white shadow">
@@ -40,10 +60,7 @@ export default function CourseCard({
           <p className="wd-dashboard-course-description m-0 mb-3 h-[100px] overflow-hidden text-neutral-600">
             {course.description}
           </p>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-sm text-white"
-          >
+          <button type="button" className="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-sm text-white">
             Go
           </button>
           <button
@@ -68,30 +85,21 @@ export default function CourseCard({
           >
             Delete
           </button>
-          {currentUser && enrolled && (
+          {enrolled !== null && (
             <button
               type="button"
-              id="wd-unenroll-course-click"
-              className="mt-2 block rounded bg-red-600 px-3 py-1.5 text-sm text-white"
+              id="wd-enrollment-click"
+              className={"ms-2 inline-flex items-center justify-center rounded px-3 py-1.5 text-sm text-white " + (enrolled ? "bg-red-600" : "bg-green-600")}
               onClick={(event) => {
                 event.preventDefault();
-                onUnenroll();
+                if (enrolled) {
+                  onUnenroll();
+                } else {
+                  onEnroll();
+                }
               }}
             >
-              Unenroll
-            </button>
-          )}
-          {currentUser && !enrolled && (
-            <button
-              type="button"
-              id="wd-enroll-course-click"
-              className="mt-2 block rounded bg-green-600 px-3 py-1.5 text-sm text-white"
-              onClick={(event) => {
-                event.preventDefault();
-                onEnroll();
-              }}
-            >
-              Enroll
+              {enrolled ? "Unenroll" : "Enroll"}
             </button>
           )}
         </div>
