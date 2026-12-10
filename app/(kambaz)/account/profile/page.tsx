@@ -46,21 +46,21 @@ export default function Profile() {
         id="wd-password"
         placeholder="password"
         type="password"
-        value={profile.password}
+        value={profile.password ?? ""}
         onChange={(e) => setProfile({ ...profile, password: e.target.value })}
         className={`wd-password ${input}`}
       />
       <input
         id="wd-firstname"
         placeholder="First Name"
-        value={profile.firstName}
+        value={profile.firstName ?? ""}
         onChange={(e) => setProfile({ ...profile, firstName: e.target.value })}
         className={input}
       />
       <input
         id="wd-lastname"
         placeholder="Last Name"
-        value={profile.lastName}
+        value={profile.lastName ?? ""}
         onChange={(e) => setProfile({ ...profile, lastName: e.target.value })}
         className={input}
       />
@@ -69,7 +69,7 @@ export default function Profile() {
         id="wd-email"
         type="email"
         placeholder="Email"
-        value={profile.email}
+        value={profile.email ?? ""}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
         className={input}
       />
