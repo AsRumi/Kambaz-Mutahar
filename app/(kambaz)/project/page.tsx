@@ -12,23 +12,23 @@ export default function ProjectInfo() {
         <li>
           Front end:{" "}
           <a
-            href="https://github.com/AsRumi/Kambaz-Mutahar"
+            href="https://github.com/AsRumi/Kambaz-Mutahar/tree/project-quizzes"
             target="_blank"
             rel="noreferrer"
             className="text-blue-600 underline"
           >
-            https://github.com/AsRumi/Kambaz-Mutahar
+            https://github.com/AsRumi/Kambaz-Mutahar/tree/project-quizzes
           </a>
         </li>
         <li>
           Server:{" "}
           <a
-            href="https://github.com/AsRumi/webdev-server"
+            href="https://github.com/AsRumi/webdev-server/tree/project-quizzes"
             target="_blank"
             rel="noreferrer"
             className="text-blue-600 underline"
           >
-            https://github.com/AsRumi/webdev-server
+            https://github.com/AsRumi/webdev-server/tree/project-quizzes
           </a>
         </li>
       </ul>
